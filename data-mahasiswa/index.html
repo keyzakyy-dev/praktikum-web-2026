@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Mahasiswa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Data Mahasiswa</h1>
+
+    <form id="formMahasiswa">
+        <div>
+            <label for="nim">NIM</label>
+            <input type="text" id="nim" required>
+        </div>
+        <div>
+            <label for="nama">Nama</label>
+            <input type="text" id="nama" required>
+        </div>
+        <div>
+            <label for="jurusan">Jurusan</label>
+            <input type="text" id="jurusan" required>
+        </div>
+        <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" required>
+        </div>
+        <div class="form-actions">
+            <button type="submit" id="btnSubmit">Tambah</button>
+            <button type="button" id="btnBatal" hidden>Batal Edit</button>
+        </div>
+    </form>
+
+    <div class="toolbar">
+        <input type="text" id="inputCari" placeholder="Cari nama atau NIM...">
+        <span id="totalCounter">Total Mahasiswa Terdaftar: 0 Orang</span>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>NIM</th>
+                <th>Nama</th>
+                <th>Jurusan</th>
+                <th>Email</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="tabelBody"></tbody>
+    </table>
+
+<script src="script.js"></script>
+</body>
+</html>

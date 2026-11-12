@@ -4,7 +4,7 @@ const app = express();
 const PORT = 3000;
 
 app.use(express.json());
-app.use(express.static("public"));
+app.use(express.static(__dirname));
 
 // Koneksi ke database
 const db = mysql.createConnection({
@@ -31,14 +31,6 @@ app.get("/api/mahasiswa", (req, res) => {
         });
         res.json(result);
     });
-});
-
-app.get("/", (req, res) => {
-    res.json({
-            success : true,
-            message : "Backend Berjalan!",
-            docs : "Akses /api/mahasiswa"
-        });
 });
 
 // Tambah data Mahasiswa
@@ -78,7 +70,7 @@ app.put("/api/mahasiswa/:id", (req, res) => {
 // Hapus Mahasiswa
 app.delete("/api/mahasiswa/:id", (req, res) => {
     const {id} = req.params;
-    db.query("DETELE FROM mahasiswa WHERE id = ?", [id], (err, result) => {
+    db.query("DELETE FROM mahasiswa WHERE id = ?", [id], (err, result) => {
         if (err) return res.status(500).json({
             success : false,
             message : err.message
